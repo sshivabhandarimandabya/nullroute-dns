@@ -1,0 +1,13 @@
+# NullRoute DNS — Caddy reverse proxy for the Docker Compose "caddy" profile.
+#
+# Set DOMAIN (e.g. example.com) in .env. Both the dashboard host and
+# dns.<domain> are proxied so the same server can serve:
+#   https://<domain>/              dashboard + API
+#   https://<domain>/dns-query/<id> DoH on the dashboard host
+#   https://dns.<domain>/<id>      DoH on the dedicated DNS hostname
+#
+# For a bare-metal install, replace "app:8080" with "127.0.0.1:8080".
+{$DOMAIN}, dns.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

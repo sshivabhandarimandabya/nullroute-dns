@@ -1,0 +1,3 @@
+# Seed data for NullRoute DNS bootstrap builds only.
+pagead2.googlesyndication.com
+adblockanalytics.com

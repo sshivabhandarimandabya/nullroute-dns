@@ -1,0 +1,6 @@
+# Seed data for NullRoute DNS bootstrap builds only.
+scorecardresearch.com
+quantserve.com
+google-analytics.com
+googletagmanager.com
+hotjar.com

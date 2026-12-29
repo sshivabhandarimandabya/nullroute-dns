@@ -1,0 +1,36 @@
+# Local data and secrets
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+key.pepper
+
+# Tooling and research scratch space
+/.tools/
+/.research/
+
+# Server build output
+/server/bin/
+*.test
+
+# Client build output
+/client/dist/
+
+# Web dependencies and build output
+/web/node_modules/
+/web/dist/
+/web/.vite/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

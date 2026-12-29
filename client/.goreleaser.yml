@@ -1,0 +1,55 @@
+version: 2
+
+project_name: nullroutedns
+
+before:
+  hooks:
+    - go mod download
+
+builds:
+  - id: cross
+    main: .
+    binary: nullroutedns
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - freebsd
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+  - id: linux-armv7
+    main: .
+    binary: nullroutedns
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - arm
+    goarm:
+      - "7"
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - id: binaries
+    formats: [binary]
+    name_template: "{{ .ProjectName }}-{{ .Os }}-{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+
+checksum:
+  name_template: SHA256SUMS
+
+# Auto-update verifies SHA256SUMS.vsig and SHA256SUMS.sig against the Ed25519
+# public key compiled into the client. Enable signing in your release workflow
+# (or add goreleaser signs entries) before relying on auto-update.
+release:
+  prerelease: auto
+  extra_files:
+    - glob: install.sh
+    - glob: install.ps1

@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily NullRoute DNS filter list refresh
+
+[Timer]
+# Daily at 03:17 UTC, with a small random delay to spread load on upstreams.
+OnCalendar=*-*-* 03:17:00 UTC
+RandomizedDelaySec=5m
+Persistent=true
+Unit=lists-update.service
+
+[Install]
+WantedBy=timers.target

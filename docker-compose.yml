@@ -1,0 +1,82 @@
+# NullRoute DNS — server + dashboard + DoH.
+#
+# Quick start:
+#   cp .env.example .env      # set PUBLIC_URL and the rest
+#   docker compose up -d --build
+#
+# With automatic HTTPS through Caddy (set DOMAIN, PUBLIC_URL, DOH_BASE_URL,
+# DOH_HOSTS and TRUST_PROXY=1 in .env first):
+#   docker compose --profile caddy up -d --build
+
+services:
+  app:
+    build: .
+    image: nullroute-dns:latest
+    restart: unless-stopped
+    environment:
+      BRAND_NAME: ${BRAND_NAME:-NullRoute DNS}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      DOH_BASE_URL: ${DOH_BASE_URL:-}
+      DOH_HOSTS: ${DOH_HOSTS:-}
+      DOT_LISTEN: ${DOT_LISTEN:-}
+      DOT_CERT_FILE: ${DOT_CERT_FILE:-}
+      DOT_KEY_FILE: ${DOT_KEY_FILE:-}
+      DOT_HOSTNAME_SUFFIX: ${DOT_HOSTNAME_SUFFIX:-dns.nullroute.example}
+      LISTEN_ADDR: 0.0.0.0:8080
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      UPSTREAM_DNS: ${UPSTREAM_DNS:-udp://9.9.9.9:53,udp://1.1.1.1:53}
+      # Per-provider pools: empty or "none" = fall back to UPSTREAM_DNS.
+      UPSTREAM_DNS_PRIVACY: ${UPSTREAM_DNS_PRIVACY:-}
+      UPSTREAM_DNS_SECURITY: ${UPSTREAM_DNS_SECURITY:-}
+      UPSTREAM_DNS_PERFORMANCE: ${UPSTREAM_DNS_PERFORMANCE:-}
+      UPSTREAM_DNS_FILTERING: ${UPSTREAM_DNS_FILTERING:-}
+      DATABASE_PATH: /data/nullroutedns.db
+      LISTS_DIR: /app/lists/dist
+      WEB_DIR: /app/web/dist
+      ACCOUNT_KEY_PEPPER: ${ACCOUNT_KEY_PEPPER:-}
+      QUERY_RETENTION_HOURS: ${QUERY_RETENTION_HOURS:-24}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+      DEVICE_LIMIT: ${DEVICE_LIMIT:-3}
+      CUSTOM_RULES_LIMIT: ${CUSTOM_RULES_LIMIT:-1000}
+      LISTS_RELOAD_INTERVAL: ${LISTS_RELOAD_INTERVAL:-2m}
+      RELEASE_REPO: ${RELEASE_REPO:-your-org/nullroutedns}
+      CLIENT_LATEST_VERSION: ${CLIENT_LATEST_VERSION:-}
+    volumes:
+      # SQLite database, sessions, and the generated key.pepper secret.
+      - nullroute-data:/data
+      # Bind-mount lists/dist so scripts/update-lists.sh refreshes reach the
+      # server without rebuilding the image (hot-reloads within 2 minutes).
+      - ./lists/dist:/app/lists/dist:ro
+      # Optional DNS-over-TLS: put dot.crt/dot.key in ./certs, uncomment this
+      # mount and the 853 port below, and set DOT_LISTEN=:853,
+      # DOT_CERT_FILE=/certs/dot.crt, DOT_KEY_FILE=/certs/dot.key,
+      # DOT_HOSTNAME_SUFFIX=dns.example.com in .env.
+      # - ./certs:/certs:ro
+    ports:
+      # Loopback only; put a reverse proxy in front for public access.
+      - "127.0.0.1:8080:8080"
+      # - "853:853/tcp"   # optional DNS-over-TLS (see the certs note above)
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["caddy"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:-example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      # CADDYFILE in .env selects the Caddy config; use ./deploy/Caddyfile.single
+      # when dns.<DOMAIN> does not resolve.
+      - ${CADDYFILE:-./deploy/Caddyfile}:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  nullroute-data:
+  caddy-data:
+  caddy-config:

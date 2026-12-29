@@ -1,0 +1,8 @@
+dist/
+cli
+nullroutedns
+nullroutednsclient
+nullroutedns-*
+*.test
+coverage.out
+.DS_Store

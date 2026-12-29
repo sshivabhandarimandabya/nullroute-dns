@@ -1,0 +1,10 @@
+# NullRoute DNS — single-host Caddy config for the Docker Compose "caddy" profile.
+#
+# Use this file when only the main domain resolves (for example some free
+# DuckDNS names do not resolve dns.<domain>). Select it in .env:
+#   CADDYFILE=./deploy/Caddyfile.single
+# The dashboard host still serves DoH at /dns-query/<profile>.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

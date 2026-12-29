@@ -1,0 +1,32 @@
+# Keep the Docker build context small and reproducible.
+.git
+.github
+.tools
+.research
+data
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+key.pepper
+
+# Built locally; the image builds these inside the builder stages.
+web/node_modules
+web/dist
+web/.vite
+client/dist
+server/bin
+lists/__pycache__
+**/__pycache__
+*.pyc
+
+# Docs and local tooling not needed inside the image.
+BLUEPRINT.md
+*.md
+!web/README.md
+deploy
+.dockerignore
+Dockerfile
+docker-compose.yml

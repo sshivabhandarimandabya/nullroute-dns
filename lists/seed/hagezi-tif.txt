@@ -1,0 +1,8 @@
+# Seed data for NullRoute DNS bootstrap builds only.
+malware.testing.google.test
+malware.wicar.org
+amtso.org
+eicar.org
+secure.eicar.org
+phishing.testcategory.com
+testsafebrowsing.appspot.com

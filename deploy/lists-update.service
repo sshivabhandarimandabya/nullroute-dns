@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh NullRoute DNS filter lists
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=nullroute
+Group=nullroute
+WorkingDirectory=/opt/nullroutedns
+ExecStart=/opt/nullroutedns/scripts/update-lists.sh /opt/nullroutedns/lists/dist
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/nullroutedns/lists/dist

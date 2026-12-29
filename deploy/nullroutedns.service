@@ -1,0 +1,38 @@
+[Unit]
+Description=NullRoute DNS server (dashboard, API, DNS-over-HTTPS)
+Documentation=https://github.com/your-org/nullroutedns
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nullroute
+Group=nullroute
+WorkingDirectory=/opt/nullroutedns
+EnvironmentFile=/etc/nullroutedns/nullroutedns.env
+ExecStart=/opt/nullroutedns/nullroutedns-server
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+LimitNOFILE=65536
+
+# Extra capability so an optional DoT listener on port 853 can bind.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nullroutedns
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

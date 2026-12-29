@@ -1,0 +1,70 @@
+name: Refresh blocklists
+
+on:
+  schedule:
+    # Daily at 03:17 UTC. Change this if you prefer another window.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blocklists
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run aggregator tests
+        run: python3 -m unittest discover -s lists/tests -v
+
+      - name: Build lists
+        run: python3 lists/build_lists.py --dist lists/dist --allow-partial --timeout 60 --workers 8
+
+      - name: Validate manifest and domain files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          dist = pathlib.Path("lists/dist")
+          manifest = json.loads((dist / "manifest.json").read_text())
+          assert manifest["version"] == 1, "manifest version must be 1"
+          entries = manifest["lists"]
+          assert entries, "manifest has no lists"
+          for entry in entries:
+              path = dist / entry["file"]
+              assert path.is_file(), f"missing {path}"
+              lines = path.read_text().splitlines()
+              assert lines == sorted(set(lines)), f"{entry['id']}: not sorted and unique"
+              assert len(lines) == entry["domains"], f"{entry['id']}: domain count mismatch"
+              assert entry["domains"] >= 0
+          defaults = [e for e in entries if e.get("default")]
+          assert defaults, "no default lists"
+          if any(e["domains"] == 0 for e in defaults):
+              print("ERROR: a default list has zero domains", file=sys.stderr)
+              sys.exit(1)
+          print("Default lists:", [(e["id"], e["domains"]) for e in defaults])
+          print("Lists:", len(entries), "| entries:", sum(e["domains"] for e in entries), "| updated:", manifest["updated_at"])
+          PY
+
+      - name: Commit refreshed lists
+        run: |
+          git config user.name "nullroute-lists-bot"
+          git config user.email "lists-bot@users.noreply.github.com"
+          git add lists/dist
+          if git diff --cached --quiet; then
+            echo "No list changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(lists): daily blocklist refresh ($(date -u +%Y-%m-%d))"
+          git push

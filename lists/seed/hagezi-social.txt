@@ -1,0 +1,8 @@
+# Seed data for NullRoute DNS bootstrap builds only.
+facebook.com
+instagram.com
+twitter.com
+x.com
+tiktok.com
+snapchat.com
+reddit.com
