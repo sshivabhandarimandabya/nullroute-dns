@@ -195,5 +195,5 @@ cd web && npm run build
 ## License
 
 MIT (see `LICENSE`). The client in `client/` is a modified version of the
-MIT-licensed uBlockDNS Client; see `NOTICE.md` and `client/NOTICE.md`. Filter
+MIT-licensed uBlockOrigin Client; see `NOTICE.md` and `client/NOTICE.md`. Filter
 lists remain under their upstream licenses.
