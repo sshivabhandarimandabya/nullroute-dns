@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T18:42:31Z",
+  "updated_at": "2026-12-30T10:54:46Z",
   "lists": [
     {
       "id": "oisd-big",
@@ -13,8 +13,8 @@
       "license": "OISD license: free to use; see project site for terms",
       "default": true,
       "file": "oisd-big.domains",
-      "domains": 39,
-      "sha256": "0e825da994717e019b6f449d2b47f1c6a1e6092b351530206943ebf3e2967636"
+      "domains": 220389,
+      "sha256": "765f31dd2bf46acc9a4618f9111a53dd1027474c4e867094da0e95a05972b34b"
     },
     {
       "id": "oisd-small",
@@ -26,8 +26,8 @@
       "project_url": "https://oisd.nl/",
       "license": "OISD license: free to use; see project site for terms",
       "file": "oisd-small.domains",
-      "domains": 10,
-      "sha256": "23f90b1ad4a1ce77e44aacb34ea5c4553e478bcd331857d89459afd7dc8e17f5"
+      "domains": 71168,
+      "sha256": "2a7cae22c58d053905ccd9212db198035220617ca63d4965b12494b36fcd847e"
     },
     {
       "id": "hagezi-tif",
@@ -40,8 +40,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "default": true,
       "file": "hagezi-tif.domains",
-      "domains": 7,
-      "sha256": "bdb34a71d1558263dfb208847793ac38423ac0094f452fddba0f8407468fd2fd"
+      "domains": 130303,
+      "sha256": "1fc11cd27e0b365ee60d9bf8d0575127ac2efe87d7f1859c4545e26d43f75ef7"
     },
     {
       "id": "hagezi-pro",
@@ -54,8 +54,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Large list. Some sites or apps may break; add allow rules for domains you trust.",
       "file": "hagezi-pro.domains",
-      "domains": 10,
-      "sha256": "861a3f016dedb817b5c2d81c07e286f1daeaf5f3b875620585558b546bcbc5ce"
+      "domains": 242145,
+      "sha256": "ccf09066154ce51ab35cda61cb485e06f43cd5f312eed1d247ff4fec1768a10a"
     },
     {
       "id": "stevenblack-unified",
@@ -67,8 +67,8 @@
       "project_url": "https://github.com/StevenBlack/hosts",
       "license": "MIT",
       "file": "stevenblack-unified.domains",
-      "domains": 10,
-      "sha256": "d47afcf6210ca9d8f777769acb6f9e91be5735a3f1f85808104973c53def66a6"
+      "domains": 85523,
+      "sha256": "6c22c3bfbd15a7a8e004d404658965351cdc283fc9ea42c99314589057fcd40a"
     },
     {
       "id": "firebog-adguard",
@@ -80,8 +80,8 @@
       "project_url": "https://firebog.net/",
       "license": "See upstream AdGuard filter license",
       "file": "firebog-adguard.domains",
-      "domains": 5,
-      "sha256": "bab9ac71647f1a1a66979702a21bbaec905af8294eb3c2ee2dc2f756f212bcbb"
+      "domains": 209329,
+      "sha256": "d05588ebbcab040c8f4adb439c8f98d08527c89f616b8c5cb6cdf3a68f7d68ab"
     },
     {
       "id": "firebog-easyprivacy",
@@ -93,8 +93,8 @@
       "project_url": "https://firebog.net/",
       "license": "GPL-3.0 / CC BY-NC-SA (EasyList project)",
       "file": "firebog-easyprivacy.domains",
-      "domains": 5,
-      "sha256": "d7b42ace0f16e2cc1c44dc1eff6df98bc083ef15522a5aa74564b5d9f17ef952"
+      "domains": 43781,
+      "sha256": "feb524aaf51bdddc71beaefb8bba876a792b50b0d94210e25d4f6cd7acd22361"
     },
     {
       "id": "firebog-prigent-ads",
@@ -106,8 +106,8 @@
       "project_url": "https://firebog.net/",
       "license": "See upstream Prigent project license",
       "file": "firebog-prigent-ads.domains",
-      "domains": 5,
-      "sha256": "b21520e149bbc7d0b12423208a9009445fbe2c20e00980a41eca9b63a6df6b57"
+      "domains": 4270,
+      "sha256": "cb6403b315e7bb167c2ad6c3d53b56e31d37180148a561e5462f718e61aa221a"
     },
     {
       "id": "firebog-prigent-malware",
@@ -119,8 +119,8 @@
       "project_url": "https://firebog.net/",
       "license": "See upstream Prigent project license",
       "file": "firebog-prigent-malware.domains",
-      "domains": 3,
-      "sha256": "1f5d21bca6795ad333fff61c32f13ba8ed2fc18df69a27bff60c7fa1f7740102"
+      "domains": 274316,
+      "sha256": "b56061fe1b802ab2da9ef06b9ad7e0a041cb7a31e334e87b73a49356e6165b85"
     },
     {
       "id": "firebog-admiral",
@@ -133,8 +133,8 @@
       "license": "See upstream list license",
       "warning": "Blocks anti-adblock scripts. Some sites may refuse to load or show paywalls.",
       "file": "firebog-admiral.domains",
-      "domains": 2,
-      "sha256": "5d2c65873e701d02323cb429537a87b1378153771ebf40ae10d321acf8bbbf32"
+      "domains": 1622,
+      "sha256": "d96dd1f40614bc2e4f70b71784df5e5762dd865043c6893edc12cb3ec72c8f57"
     },
     {
       "id": "anti-ad",
@@ -146,8 +146,8 @@
       "project_url": "https://github.com/privacy-protection-tools/anti-AD",
       "license": "MIT",
       "file": "anti-ad.domains",
-      "domains": 5,
-      "sha256": "693b282023bb657d516509066b62179ae4d07ba2b9f4c5b447394985626c4d2b"
+      "domains": 114857,
+      "sha256": "e9ca7d7cae9a0f69da3619bc387de0e741ea2685d8d107b50d4557b3cd20e915"
     },
     {
       "id": "hagezi-nsfw",
@@ -160,8 +160,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Blocks adult content. Enable only on devices that should be filtered.",
       "file": "hagezi-nsfw.domains",
-      "domains": 5,
-      "sha256": "b221b43c52d1404ff8f0befb12a13dbe31764089a5e3bce0dfeb489e0f26eee2"
+      "domains": 309931,
+      "sha256": "51ed80d6b447a39fb0b61d15b4b9482afd183266d93591fc196fc2451e0e0360"
     },
     {
       "id": "hagezi-gambling",
@@ -174,8 +174,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Large list that blocks gambling sites and some related services.",
       "file": "hagezi-gambling.domains",
-      "domains": 5,
-      "sha256": "342c3ea62c3983c5a5c8aaf7c716d1215a0e6e34340c837c13264d2f5ce2e751"
+      "domains": 755585,
+      "sha256": "9c090189472f01e7a3dc0519d41cbb565e83ffee1150cac8961c940ecb6c23a8"
     },
     {
       "id": "hagezi-social",
@@ -188,8 +188,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Blocks social networks and their login helpers.",
       "file": "hagezi-social.domains",
-      "domains": 7,
-      "sha256": "56778ac37bf79811c56e1e9ad040e1aeec2c094b6da89bdf8af2f86d26b6608d"
+      "domains": 8273,
+      "sha256": "aa91195e7c546cb24430ba6fb24e362feb439e6257467ca172b02d27e1a59d04"
     },
     {
       "id": "stevenblack-fakenews",
@@ -202,8 +202,8 @@
       "license": "MIT",
       "warning": "Blocks sites classified as fake news. May block satire or opinion sites.",
       "file": "stevenblack-fakenews.domains",
-      "domains": 2,
-      "sha256": "5bba161268d5ae70985275e03d971d1052aeb6a66b3f5ca444039e2d098d7e9d"
+      "domains": 88040,
+      "sha256": "5d5b1903137614a7b00ca5cafa25fee255f04618de45cd5e81f8c721dcc99fe7"
     },
     {
       "id": "easylist",
@@ -216,8 +216,8 @@
       "license": "GPL-3.0 / CC BY-NC-SA (EasyList project)",
       "warning": "Only whole-domain EasyList rules are used; element hiding and path rules cannot work in DNS.",
       "file": "easylist.domains",
-      "domains": 5,
-      "sha256": "3c64925211c73a2139732ac9580acd69345f8edf00b3449286036623e63dd98a"
+      "domains": 53030,
+      "sha256": "020ea56293e85c2af4b6f974f645dcad683cfa1e179a49481c5b47e8db529cbb"
     }
   ]
 }
