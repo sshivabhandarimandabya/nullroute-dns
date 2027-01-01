@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T11:13:50Z",
+  "updated_at": "2027-01-01T11:21:21Z",
   "lists": [
     {
       "id": "oisd-big",
@@ -13,8 +13,8 @@
       "license": "OISD license: free to use; see project site for terms",
       "default": true,
       "file": "oisd-big.domains",
-      "domains": 220795,
-      "sha256": "2bb73c9fb9926ef20965d736494c59ae88211b9a7b5f329a05eac69de5ab1178"
+      "domains": 212254,
+      "sha256": "61436a7e785d86337247ec71a6c6d2868116fabfc4911693b7a2b8ebbfae66e2"
     },
     {
       "id": "oisd-small",
@@ -26,8 +26,8 @@
       "project_url": "https://oisd.nl/",
       "license": "OISD license: free to use; see project site for terms",
       "file": "oisd-small.domains",
-      "domains": 71423,
-      "sha256": "628cbd4ee6a2f7ea5daec5945aa91389d9765ab8d88b3626f5a7eb6521a50e63"
+      "domains": 70693,
+      "sha256": "60bb2670399702b0aa0ba78dc003cf3ad73dc9c0382bec69fadd01191d8cb277"
     },
     {
       "id": "hagezi-tif",
@@ -40,8 +40,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "default": true,
       "file": "hagezi-tif.domains",
-      "domains": 130303,
-      "sha256": "1fc11cd27e0b365ee60d9bf8d0575127ac2efe87d7f1859c4545e26d43f75ef7"
+      "domains": 131232,
+      "sha256": "2636c2022cfc81d4d58002d8ab25c3434e5837d09ace1bb4b8eb89d28e462c5a"
     },
     {
       "id": "hagezi-pro",
@@ -54,8 +54,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Large list. Some sites or apps may break; add allow rules for domains you trust.",
       "file": "hagezi-pro.domains",
-      "domains": 242145,
-      "sha256": "ccf09066154ce51ab35cda61cb485e06f43cd5f312eed1d247ff4fec1768a10a"
+      "domains": 242633,
+      "sha256": "db7ee7566b5906dd75609e74164e77621cc48ab765d1be8e90a3a54839dc2851"
     },
     {
       "id": "stevenblack-unified",
@@ -67,8 +67,8 @@
       "project_url": "https://github.com/StevenBlack/hosts",
       "license": "MIT",
       "file": "stevenblack-unified.domains",
-      "domains": 85360,
-      "sha256": "274023f8dffcee52029cd0f90c46849f818434a1f6a88ea47ad1fac7499dff50"
+      "domains": 85916,
+      "sha256": "5785ed997335622a64bd4448e909d17e0ba6f79b96189818e25426c13c40a429"
     },
     {
       "id": "firebog-adguard",
@@ -146,8 +146,8 @@
       "project_url": "https://github.com/privacy-protection-tools/anti-AD",
       "license": "MIT",
       "file": "anti-ad.domains",
-      "domains": 114857,
-      "sha256": "e9ca7d7cae9a0f69da3619bc387de0e741ea2685d8d107b50d4557b3cd20e915"
+      "domains": 116278,
+      "sha256": "2ee2572390cf13f02feda0800ed18b0811d23b04867160fc2c66a150644e064b"
     },
     {
       "id": "hagezi-nsfw",
@@ -160,8 +160,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Blocks adult content. Enable only on devices that should be filtered.",
       "file": "hagezi-nsfw.domains",
-      "domains": 309931,
-      "sha256": "51ed80d6b447a39fb0b61d15b4b9482afd183266d93591fc196fc2451e0e0360"
+      "domains": 309545,
+      "sha256": "9bc98230683f26c35eee13e2a87f90dd07041450e8dc07d522ce6e4c9750ae0c"
     },
     {
       "id": "hagezi-gambling",
@@ -174,8 +174,8 @@
       "license": "GPL-3.0 (list data); see project repository",
       "warning": "Large list that blocks gambling sites and some related services.",
       "file": "hagezi-gambling.domains",
-      "domains": 755585,
-      "sha256": "9c090189472f01e7a3dc0519d41cbb565e83ffee1150cac8961c940ecb6c23a8"
+      "domains": 764363,
+      "sha256": "dab8e0aad5c00bd6bd3a5a84b57fc1021f98b4c6afe10903be91991fb1ffd3af"
     },
     {
       "id": "hagezi-social",
@@ -202,8 +202,8 @@
       "license": "MIT",
       "warning": "Blocks sites classified as fake news. May block satire or opinion sites.",
       "file": "stevenblack-fakenews.domains",
-      "domains": 87833,
-      "sha256": "dae87cb56efa5e3402ae3a4580d38e63488d50f37e1fa0406bab2bada1d7a702"
+      "domains": 88391,
+      "sha256": "69d00722a527168f4a48811bccd47502de12b284a83c559a5853f2a01ec489f6"
     },
     {
       "id": "easylist",
@@ -216,8 +216,8 @@
       "license": "GPL-3.0 / CC BY-NC-SA (EasyList project)",
       "warning": "Only whole-domain EasyList rules are used; element hiding and path rules cannot work in DNS.",
       "file": "easylist.domains",
-      "domains": 53414,
-      "sha256": "fecd0d29f42e0a07a7f72bff8f6109e30b93a952d8cdc3006cc82ff1a60be8cb"
+      "domains": 53778,
+      "sha256": "49c89639320df60e7b021994dd49878ecbbd981afb02c96e2d6f081d092e0135"
     }
   ]
 }
